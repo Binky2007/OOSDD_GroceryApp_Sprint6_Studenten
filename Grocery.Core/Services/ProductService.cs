@@ -2,6 +2,7 @@
 using Grocery.Core.Interfaces.Services;
 using Grocery.Core.Models;
 
+
 namespace Grocery.Core.Services
 {
     public class ProductService : IProductService
@@ -20,7 +21,9 @@ namespace Grocery.Core.Services
 
         public Product Add(Product item)
         {
-            throw new NotImplementedException();
+             
+            
+            return _productRepository.Add(item);
         }
 
         public Product? Delete(Product item)
