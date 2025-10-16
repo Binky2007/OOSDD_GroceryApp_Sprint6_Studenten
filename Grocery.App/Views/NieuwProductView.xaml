@@ -1,7 +1,27 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-
-<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Grocery.App.Views.NieuwProductView">
-    
-</ContentView>
+             x:Class="Grocery.App.Views.NewProductView"
+             Title="Nieuw Product">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="Naam product" />
+            <Entry Text="{Binding Name}" Placeholder="Vul de naam in" />
+
+            <Label Text="Voorraad" />
+            <Entry Text="{Binding Stock}" Keyboard="Numeric" />
+
+            <Label Text="THT datum" />
+            <DatePicker Date="{Binding ShelfLife}" />
+
+            <Label Text="Prijs" />
+            <Entry Text="{Binding Price}" Keyboard="Numeric" />
+
+            <Button Text="Opslaan" Command="{Binding AddProductCommand}" />
+
+            <Label TextColor="Red" Text="{Binding ErrorMessage}" />
+            <Label TextColor="Green" Text="{Binding Message}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

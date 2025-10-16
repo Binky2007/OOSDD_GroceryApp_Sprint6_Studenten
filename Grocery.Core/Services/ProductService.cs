@@ -6,6 +6,7 @@ using Grocery.Core.Models;
 namespace Grocery.Core.Services
 {
     public class ProductService : IProductService
+
     {
         private readonly IProductRepository _productRepository;
 
@@ -19,11 +20,10 @@ namespace Grocery.Core.Services
             return _productRepository.GetAll();
         }
 
-        public Product Add(Product item)
+        public Product Add(Product product)
         {
-             
-            
-            return _productRepository.Add(item);
+          
+            return _productRepository.Add(product);
         }
 
         public Product? Delete(Product item)
