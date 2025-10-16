@@ -1,12 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Grocery.App.ViewModels;
+using Grocery.Core.Interfaces.Repositories;
 
-namespace Grocery.App.Views;
-
-public partial class NieuwProductView : ContentView
+namespace Grocery.App.Views
 {
-    
+    public partial class NewProductView : ContentPage
+    {
+        public NewProductView(IProductRepository productRepository)
+        {
+            InitializeComponent();
+            BindingContext = new NewProductViewModel(productRepository);
+        }
+    }
 }
